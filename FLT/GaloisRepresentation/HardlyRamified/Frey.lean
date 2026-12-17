@@ -6,6 +6,7 @@ Authors: Kevin Buzzard
 module
 
 public import FLT.GaloisRepresentation.HardlyRamified.Defs
+public import FLT.GaloisRepresentation.HardlyRamified.Reducible
 public import FLT.FreyCurve.Basic
 public import FLT.EllipticCurve.Torsion
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
@@ -4738,5 +4739,7 @@ theorem FreyCurve.torsion_isHardlyRamified :
 
 theorem FreyCurve.torsion_not_isIrreducible :
     haveI : Fact (P.p.Prime) := ⟨P.pp⟩
-    ¬ GaloisRep.IsIrreducible (P.freyCurve.galoisRep P.p P.hppos) :=
-  sorry -- TODO prove this
+    ¬ GaloisRep.IsIrreducible (P.freyCurve.galoisRep P.p P.hppos) := by
+  letI : Fact P.p.Prime := ⟨P.pp⟩
+  exact FLT.B5Reduction.b5 P.hp5 P.hp_odd (FreyCurve.torsion_rank P)
+    (FreyCurve.torsion_isHardlyRamified P)
